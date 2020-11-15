@@ -1,6 +1,6 @@
 # Project Documentation
 ## Network Diagram
-![network diagram](https://raw.githubusercontent.com/SirSertile/sec350final/main/sec350final)
+![network diagram](https://raw.githubusercontent.com/SirSertile/sec350final/main/diagrams/11-14sec350final.svg)
 ## Build Log
 * Evaluating OSSEC vs Wazuh
 ## Build Documentation
