@@ -1,4 +1,5 @@
 # OSSEC
+* [Manual](https://www.ossec.net/docs/manual/non-technical-overview.html)
 ## Monitoring File Integrity
 ## Required ports for communication
 * Syslog mode uses 514/UDP
