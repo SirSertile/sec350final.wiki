@@ -4,4 +4,4 @@
 * [[Important Information on OSSEC]]
 ## Build Documentation
 ## Network Diagram
-![network diagram](https://raw.githubusercontent.com/SirSertile/sec350final/main/diagrams/11-14sec350final.svg)
+![network diagram](https://raw.githubusercontent.com/SirSertile/sec350final/main/diagrams/11-17sec350final.svg)
