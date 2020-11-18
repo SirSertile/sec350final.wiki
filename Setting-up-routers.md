@@ -18,12 +18,15 @@
 * Set the LAN interface address to 10.0.0.2/24
   - ```set interfaces ethernet eth1 address 10.0.0.2/24```
 * Add descriptions if desired
-## Configuring default gateway and name server
+## Configuring name server
 * On the host machine, find the IP of the default gateway. As the WAN interface is bridged directly to the network, this information is important. 
-* Set static route for default gateway
-  - ```set protocols static route 0.0.0.0/0 next-hop (default gateway IP)```
 * Set name server
   - ```set system name-server (default gateway IP)```
+## Configuring routes
+* Set static route for default gateway
+  - ```set protocols static route 0.0.0.0/0 next-hop (default gateway IP)```
+* Set route for the fw-mgmt router
+  - ```set protocols static route 10.0.5.0/24 next-hop 10.0.0.10```
 ### Test for connectivity 
 * You should be able to ping from fw-edge to 8.8.8.8 
   - This tests accessing external IPs through the default gateway
