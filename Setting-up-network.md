@@ -9,23 +9,25 @@
 * 10.0.10.0/24
 ### MGMT
 * 10.0.5.0/24
-## log01
+## Configuring Endpoints
+### log01
 * Centos 7 
 * 4 GB main hard drive
 * 20 GB secondary hard drive
 * Attached to MGMT network
-## web01
+### web01
 * Centos 7
 * 4 GB main hard drive
 * Attached to DMZ network
-## fw-edge
+## Configuring Routers
+### fw-edge
 * VyOS 1.3 
 * 20 GB hard drive
 * Add 3 network adapters
   - One is bridged
   - One is connected to DMZ
   - One is connected to LAN 
-## fw-mgmt
+### fw-mgmt
 * VyOS 1.3
 * 20 GB hard drive
 * Add 2 network adapters
