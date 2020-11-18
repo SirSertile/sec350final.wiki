@@ -49,14 +49,7 @@ set nat source rule 20 source address 10.0.0.0/24
 set nat source rule 20 translation address masquerade
 ```
 * This allows LAN addresses to access the WAN network via NAT
-## Configure Zones + Firewall 
 # fw-mgmt
 * Set the hostname to fw-mgmt
   - ```set system host-name fw-mgmt```
 ## Configuring interfaces + Defining Zones
-* Set zone-policies for the appropriate interfaces 
-```
-set zone-policy zone WAN interface eth0
-set zone-policy zone DMZ interface eth1
-set zone-policy zone LAN interface eth2
-```
