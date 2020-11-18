@@ -1,0 +1,62 @@
+# Basic Installation of VyOS
+* Do these steps on both fw-edge and fw-mgmt
+* Log in using the username vyos and the password vyos
+* Use the ```install image``` command to install VyOS
+  - You can use tab to 
+* Set it to auto-partition
+* Select the appropriate drive section
+* Select the maximum size 
+* Reboot the firewall
+# fw-edge
+* Set the hostname to fw-edge
+  - ```set system host-name fw-edge```
+## Configuring interfaces
+* Set the WAN interface to be DHCP enabled
+  - ```set interfaces ethernet eth0 address dhcp```
+* Set the DMZ interface address to 10.0.10.2/24
+  - ```set interfaces ethernet eth1 address 10.0.10.2/24```
+* Set the LAN interface address to 10.0.0.2/24
+  - ```set interfaces ethernet eth1 address 10.0.0.2/24```
+* Add descriptions if desired
+## Configuring default gateway and name server
+* On the host machine, find the IP of the default gateway. As the WAN interface is bridged directly to the network, this information is important. 
+* Set static route for default gateway
+  - ```set protocols static route 0.0.0.0/0 next-hop (default gateway IP)```
+* Set name server
+  - ```set system name-server (default gateway IP)```
+### Test for connectivity 
+* You should be able to ping from fw-edge to 8.8.8.8 
+  - This tests accessing external IPs through the default gateway
+* You should be able to ping from fw-edge to google.com
+  - This tests DNS functionality
+## Set up NAT from web01 to WAN 
+* Enter the following commands
+```
+set nat destination rule 10 description "Port forward HTTP to web01"
+set nat destination rule 10 destination port 80
+set nat destination rule 10 destination port 443
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 translation address 10.0.10.10
+```
+* This port forwards HTTP traffic to port 80 on the 
+## Set up NAT from LAN to WAN 
+* Enter the following commands
+```
+set nat source rule 20 description “NAT from LAN to WAN”
+set nat source rule 20 outbound-interface eth0
+set nat source rule 20 source address 10.0.0.0/24
+set nat source rule 20 translation address masquerade
+```
+* This allows LAN addresses to access the WAN network via NAT
+## Configure Zones + Firewall 
+# fw-mgmt
+* Set the hostname to fw-mgmt
+  - ```set system host-name fw-mgmt```
+## Configuring interfaces + Defining Zones
+* Set zone-policies for the appropriate interfaces 
+```
+set zone-policy zone WAN interface eth0
+set zone-policy zone DMZ interface eth1
+set zone-policy zone LAN interface eth2
+```
