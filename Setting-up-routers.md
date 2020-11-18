@@ -47,12 +47,11 @@ set service dns forwarding allow-from 10.0.10.0/24
 ```
 set nat destination rule 10 description "Port forward HTTP to web01"
 set nat destination rule 10 destination port 80
-set nat destination rule 10 destination port 443
 set nat destination rule 10 inbound-interface eth0
 set nat destination rule 10 protocol tcp
 set nat destination rule 10 translation address 10.0.10.10
 ```
-* This port forwards HTTP traffic to port 80 on the 
+* This port forwards HTTP traffic to port 80 on web01, allowing you to access it from the WAN interface
 ## Set up NAT from LAN to WAN 
 * Enter the following commands
 ```
