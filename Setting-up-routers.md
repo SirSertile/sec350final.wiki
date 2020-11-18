@@ -64,4 +64,20 @@ set nat source rule 20 translation address masquerade
 # fw-mgmt
 * Set the hostname to fw-mgmt
   - ```set system host-name fw-mgmt```
-## Configuring interfaces + Defining Zones
+## Configuring interfaces
+* Set the LAN interface address to 10.0.0.10/24
+  - ```set interfaces ethernet eth1 address 10.0.0.10/24```
+* Set the MGMT interface address to 10.0.10.2/24
+  - ```set interfaces ethernet eth1 address 10.0.5.2/24```
+* Add descriptions if desired
+## Configuring name server and DNS forwarding
+* Set name server
+  - ```set system name-server 10.0.0.2```
+* Set DNS forwarding for MGMT
+```
+set service dns forwarding listen-address 10.0.5.2
+set service dns forwarding allow-from 10.0.5.0/24
+```
+## Configuring routes
+* Set static route for default gateway
+  - ```set protocols static route 0.0.0.0/0 next-hop 10.0.0.2```
