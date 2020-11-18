@@ -18,10 +18,20 @@
 * Set the LAN interface address to 10.0.0.2/24
   - ```set interfaces ethernet eth1 address 10.0.0.2/24```
 * Add descriptions if desired
-## Configuring name server
+## Configuring name server and DNS forwarding
 * On the host machine, find the IP of the default gateway. As the WAN interface is bridged directly to the network, this information is important. 
 * Set name server
   - ```set system name-server (default gateway IP)```
+* Set DNS forwarding for LAN
+```
+set service dns forwarding listen-address 10.0.0.2
+set service dns forwarding allow-from 10.0.0.0/24
+```
+* Set DNS forwarding for DMZ
+```
+set service dns forwarding listen-address 10.0.10.2
+set service dns forwarding allow-from 10.0.10.0/24
+```
 ## Configuring routes
 * Set static route for default gateway
   - ```set protocols static route 0.0.0.0/0 next-hop (default gateway IP)```
