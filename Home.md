@@ -5,5 +5,6 @@
 ## Build Documentation
 * [[Setting up network]]
 * [[Setting up routers]]
+* [[Setting up fw-edge firewalls]]
 ## Network Diagram
 ![network diagram](https://raw.githubusercontent.com/SirSertile/sec350final/main/diagrams/11-17sec350final.svg)
