@@ -49,10 +49,13 @@ set firewall name WAN-to-LAN rule 1 action accept
 set firewall name WAN-to-LAN rule 1 established enable
 ```
 ## LAN-to-DMZ
-* Rule 1
-  - Allow all 
+* Rule 10
+  - Allow access to 10.0.10.10 port 80
 ```
-set firewall name LAN-to-DMZ rule 1 action accept
+set firewall name LAN-to-DMZ rule 10 action accept
+set firewall name LAN-to-DMZ rule 10 destination address 10.0.10.10
+set firewall name LAN-to-DMZ rule 10 destination port 80
+set firewall name LAN-to-DMZ rule 10 protocol tcp
 ```
 ## LAN-to-WAN
 * Rule 1
