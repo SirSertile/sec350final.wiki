@@ -1,4 +1,6 @@
-# Configure Zones + Firewall 
+# Initial setup of zones and firewalls
+* This will set up all firewalls for the WAN, DMZ, and LAN interfaces. This will lock down all traffic. 
+## Configure Zones
 * Set zone-policies for the appropriate interfaces 
 ```
 set zone-policy zone WAN interface eth0
