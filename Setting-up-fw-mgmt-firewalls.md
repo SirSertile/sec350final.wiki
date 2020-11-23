@@ -31,3 +31,8 @@ set firewall name LAN-to-MGMT rule 10 protocol udp
 set firewall name LAN-to-MGMT rule 10 description "Allows secure transmissions of logs to the OSSEC server
 ```
 ## Creating Rules for MGMT-to-LAN
+* Rule 1
+  - Allow all connections
+```
+set firewall name MGMT-to-LAN rule 1 action accept
+```
