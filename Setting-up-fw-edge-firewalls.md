@@ -39,14 +39,14 @@ set firewall name (firewall name) enable-default-log
   - Allow established connections 
 ```
 set firewall name WAN-to-LAN rule 1 action accept
-set firewall name WAN-to-LAN rule 1 established enable
+set firewall name WAN-to-LAN rule 1 state established enable
 ```
 ## DMZ-to-LAN
 * Rule 1
   - Allow established connections 
 ```
 set firewall name DMZ-to-LAN rule 1 action accept
-set firewall name DMZ-to-LAN rule 1 established enable
+set firewall name DMZ-to-LAN rule 1 state established enable
 ```
 * Rule 10
   - Allow packets to reach OSSEC server
@@ -81,12 +81,12 @@ set firewall name LAN-to-WAN rule 1 action accept
   - Allow established connections 
 ```
 set firewall name DMZ-to-WAN rule 1 action accept
-set firewall name DMZ-to-WAN rule 1 established enable
+set firewall name DMZ-to-WAN rule 1 state established enable
 ```
 ## WAN-to-DMZ
 * Rule 1
   - Allow established connections 
 ```
 set firewall name WAN-to-DMZ rule 1 action accept
-set firewall name WAN-to-DMZ rule 1 established enable
+set firewall name WAN-to-DMZ rule 1 state established enable
 ```
