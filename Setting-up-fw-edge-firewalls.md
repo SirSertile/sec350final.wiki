@@ -54,7 +54,6 @@ set firewall name DMZ-to-LAN rule 1 state established enable
   - Allow packets that are going to port 1514/udp
 ```
 set firewall name DMZ-to-LAN rule 10 action accept
-set firewall name DMZ-to-LAN rule 10 established enable
 set firewall name DMZ-to-LAN rule 10 source address 10.0.10.0/24
 set firewall name DMZ-to-LAN rule 10 destination address 10.0.5.10
 set firewall name DMZ-to-LAN rule 10 destination port 1514
