@@ -45,21 +45,21 @@ set firewall name WAN-to-LAN rule 1 established enable
 * Rule 1
   - Allow established connections 
 ```
-set firewall name WAN-to-LAN rule 1 action accept
-set firewall name WAN-to-LAN rule 1 established enable
+set firewall name DMZ-to-LAN rule 1 action accept
+set firewall name DMZ-to-LAN rule 1 established enable
 ```
 * Rule 10
   - Allow packets to reach OSSEC server
   - Allow packets from the 10.0.10.0/24 network going to 10.0.5.10 
   - Allow packets that are going to port 1514/udp
 ```
-set firewall name DMZ-to-WAN rule 10 action accept
-set firewall name DMZ-to-WAN rule 10 established enable
-set firewall name DMZ-to-WAN rule 10 source address 10.0.10.0/24
-set firewall name DMZ-to-WAN rule 10 destination address 10.0.5.10
-set firewall name DMZ-to-WAN rule 10 destination port 1514
-set firewall name DMZ-to-WAN rule 10 protocol udp
-set firewall name DMZ-to-WAN rule 10 description "Allows secure transmissions of logs to the OSSEC server
+set firewall name DMZ-to-LAN rule 10 action accept
+set firewall name DMZ-to-LAN rule 10 established enable
+set firewall name DMZ-to-LAN rule 10 source address 10.0.10.0/24
+set firewall name DMZ-to-LAN rule 10 destination address 10.0.5.10
+set firewall name DMZ-to-LAN rule 10 destination port 1514
+set firewall name DMZ-to-LAN rule 10 protocol udp
+set firewall name DMZ-to-LAN rule 10 description "Allows secure transmissions of logs to the OSSEC server
 ```
 ## LAN-to-DMZ
 * Rule 10
