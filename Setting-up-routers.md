@@ -61,6 +61,14 @@ set nat source rule 20 source address 10.0.0.0/24
 set nat source rule 20 translation address masquerade
 ```
 * This allows LAN addresses to access the WAN network via NAT
+## Set up NAT from DMZ to WAN 
+* Enter the following commands
+```
+set nat source rule 30 description “NAT from DMZ to WAN”
+set nat source rule 30 outbound-interface eth0
+set nat source rule 30 source address 10.0.10.0/24
+set nat source rule 30 translation address masquerade
+```
 # fw-mgmt
 * Set the hostname to fw-mgmt
   - ```set system host-name fw-mgmt```
