@@ -9,6 +9,8 @@
 * Create a custom sudo user
 ## Installing and creating a webpage
 * To do this, you may need to make an allow all traffic rule on the DMZ-to-WAN zone on fw-edge
+* You may also need to make a NAT rule to allow the server to communicate out
+* Make sure to update yum 
 * Install httpd with yum 
   - ```yum -y install httpd```
 * Create an index.html page at /var/www/html
