@@ -62,12 +62,10 @@ set firewall name DMZ-to-LAN rule 10 description "Allows secure transmissions of
 ```
 ## LAN-to-DMZ
 * Rule 10
-  - Allow access to 10.0.10.10 port 80
+  - Allow established connections
 ```
 set firewall name LAN-to-DMZ rule 10 action accept
-set firewall name LAN-to-DMZ rule 10 destination address 10.0.10.10
-set firewall name LAN-to-DMZ rule 10 destination port 80
-set firewall name LAN-to-DMZ rule 10 protocol tcp
+set firewall name LAN-to-DMZ rule 10 established enable
 ```
 ## LAN-to-WAN
 * Rule 1
@@ -81,6 +79,14 @@ set firewall name LAN-to-WAN rule 1 action accept
 ```
 set firewall name DMZ-to-WAN rule 1 action accept
 set firewall name DMZ-to-WAN rule 1 state established enable
+```
+* Rule 10
+  - Allow connections to 10.0.10.10 on port 80
+```
+set firewall name DMZ-to-WAN rule 10 action accept
+set firewall name DMZ-to-WAN rule 10 destination address 10.0.10.10
+set firewall name DMZ-to-WAN rule 10 destination port 80
+set firewall name DMZ-to-WAN rule 10 protocol tcp
 ```
 ## WAN-to-DMZ
 * Rule 1
