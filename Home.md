@@ -1,6 +1,5 @@
 # Project Documentation
 ## Build Log
-* Evaluating OSSEC vs Wazuh
 * [[Important Information on OSSEC]]
 ## Build Documentation
 ### Basic Setup
