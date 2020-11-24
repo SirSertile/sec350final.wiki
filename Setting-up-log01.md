@@ -25,10 +25,10 @@
 * Open /etc/fstab in the text editor of your choice, as root. 
 * Create a new line that should read like this
 ```
-(partition name)         (filesystem location to mount to)       ext4    defaults     0 0
+(partition name)         /ossec       ext4    defaults     0 0
 ```
 * Save and exit the file
-* Create the filesystem location using the ```mkdir``` command
+* Create the filesystem location /ossec
 * Tell the computer to re-read the fstab file with this command
   - ```mount -a```
  
