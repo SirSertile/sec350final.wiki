@@ -81,3 +81,11 @@ set service dns forwarding allow-from 10.0.5.0/24
 ## Configuring routes
 * Set static route for default gateway
   - ```set protocols static route 0.0.0.0/0 next-hop 10.0.0.2```
+## Set up NAT from MGMT to LAN 
+* Enter the following commands
+```
+set nat source rule 10 description “NAT from MGMT to LAN”
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 10.0.5.0/24
+set nat source rule 10 translation address masquerade
+```
