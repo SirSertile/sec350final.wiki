@@ -9,6 +9,7 @@
 * [[Setting up fw-mgmt firewalls]]
 * [[Setting up web01]]
 * [[Setting up log01]]
+* [[Setting up mgmt01]]
 ### Setting up OSSEC
 * [[Setting up OSSEC server and agents]]
 ## Network Diagram
