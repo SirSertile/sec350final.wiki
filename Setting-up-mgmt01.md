@@ -18,3 +18,5 @@
 * Add the DNS Server role
 * Create reverse DNS zones for each zones
 * Create DNS entries for each of the boxes except the firewalls
+## Other Setup
+* Install Google Chrome
