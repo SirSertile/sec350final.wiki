@@ -21,3 +21,9 @@
 * Create DNS entries for each of the boxes except the firewalls
 ## Other Setup
 * Install Google Chrome
+* Limit the com internet ports to 5000-6000
+  - Go to Tools > Component Services in the Server Manager
+  - Select Component Services > Computers > My Computer 
+    * Right click on My Computer
+  - Select Properties > Default Protocols 
+  - Add a port range 5000-6000
