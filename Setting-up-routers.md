@@ -97,3 +97,18 @@ set nat source rule 10 outbound-interface eth0
 set nat source rule 10 source address 10.0.5.0/24
 set nat source rule 10 translation address masquerade
 ```
+### Set up Static NAT from MGMT to LAN 
+* This allows our usr01 machine to use the AD DC functionality of our mgmt01 box
+```
+set nat destination rule 20 description "tcp ports for mgmt01 AD DC"
+set nat destination rule 20 destination port 88,135,389,464
+set nat destination rule 20 inbound-interface eth0
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 translation address 10.0.10.10
+
+set nat destination rule 25 description "udp ports for mgmt01 AD DC"
+set nat destination rule 25 destination port 88,53
+set nat destination rule 25 inbound-interface eth0
+set nat destination rule 25 protocol udp
+set nat destination rule 25 translation address 10.0.10.10
+```
