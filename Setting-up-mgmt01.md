@@ -16,3 +16,4 @@
 ## Setting up mgmt01 as a DNS Server
 * Open the Add Roles and Features Wizard
 * Add the DNS Server role
+* Create DNS entries for each of the boxes except the firewalls
