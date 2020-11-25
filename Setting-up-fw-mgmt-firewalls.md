@@ -12,6 +12,12 @@ set zone-policy zone MGMT interface eth1
 set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT
 set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
 ```
+## Creating Rules for MGMT-to-LAN
+* Rule 1
+  - Allow all connections
+```
+set firewall name MGMT-to-LAN rule 1 action accept
+```
 ## Creating Rules for LAN-to-MGMT
 * Rule 1
   - Allow established connections
@@ -30,9 +36,11 @@ set firewall name LAN-to-MGMT rule 10 destination port 1514
 set firewall name LAN-to-MGMT rule 10 protocol udp
 set firewall name LAN-to-MGMT rule 10 description "Allows secure transmissions of logs to the OSSEC server
 ```
-## Creating Rules for MGMT-to-LAN
-* Rule 1
-  - Allow all connections
-```
-set firewall name MGMT-to-LAN rule 1 action accept
-```
+### Opening ports in LAN-to-MGMT for a DC
+* Open the following ports/protocols with the destination IP of 10.0.5.20
+  - TCP/UDP port 88 for Kerberos
+  - TCP port 135 for Kerberos 
+  - TCP port 389 for LDAP
+  - UDP port 53 for DNS
+  - TCP/UDP port 464 for Kerberos Password Changes
+* To specify TCP/UDP, user ```tcp_udp```
