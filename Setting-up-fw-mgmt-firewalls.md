@@ -40,7 +40,13 @@ set firewall name LAN-to-MGMT rule 10 description "Allows secure transmissions o
 * Open the following ports/protocols with the destination IP of 10.0.5.20
   - TCP/UDP port 88 for Kerberos
   - TCP port 135 for Kerberos 
+  - TCP port 139 for NetBIOS Session Service 
   - TCP port 389 for LDAP
+  - TCP port 455 for SMB and Net Logon
   - UDP port 53 for DNS
   - TCP/UDP port 464 for Kerberos Password Changes
+  - TCP ports 5000-6000
 * To specify TCP/UDP, user ```tcp_udp```
+* Pages used for reference
+  - [aventistech](https://www.aventistech.com/2020/02/firewall-ports-required-to-join-ad-domain/)
+  - [Windows Manual](https://docs.microsoft.com/en-us/troubleshoot/windows-server/identity/config-firewall-for-ad-domains-and-trusts) 
