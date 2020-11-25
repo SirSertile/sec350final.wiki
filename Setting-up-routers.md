@@ -107,7 +107,7 @@ set nat destination rule 20 protocol tcp
 set nat destination rule 20 translation address 10.0.10.10
 
 set nat destination rule 25 description "udp ports for mgmt01 AD DC"
-set nat destination rule 25 destination port 88,53
+set nat destination rule 25 destination port 88
 set nat destination rule 25 inbound-interface eth0
 set nat destination rule 25 protocol udp
 set nat destination rule 25 translation address 10.0.10.10
