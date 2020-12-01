@@ -42,7 +42,10 @@
   - Do not use firewall drops
   - Follow the defaults for the rest of the option
 * Open port 1514/udp on the firewall
-## Add OSSEC Agents on log01
+## Installing OSSEC Agent Windows
+* Go to http://www.ossec.net/downloads/#source-downloads on your Windows machine and download the Windows Agent
+* Run it and complete the install process
+## Add OSSEC Linux Agents on log01
 * Run /var/ossec/bin/manage_agents
 * Select Add an Agent
 * Fill in the details with that of your desired agent
@@ -53,5 +56,23 @@
 * cd to /var/ossec/bin and run this command to import the key
  - ```./manage_agents -i $( cat /home/david/agentkey)```
 * Run ```/var/ossec/bin/ossec-control restart``` on the server and the agent
+## Add OSSEC Windows Agents on log01
+* Run /var/ossec/bin/manage_agents
+* Select Add an Agent
+* Fill in the details with that of your desired agent
+* Run the program again and extract the key for your agent and write it to a file in the user's home directory 
+  - ```./manage_agents -e (agent number) | tail -n 1 > /home/david/agentkey```
+* Use mgmt01 to SSH to log01, cat the file, and then copy the text over to a file on usr01
+* Run the OSSEC agent manager and input the appropriate server IP and authentication key.
+* Use the OSSEC agent manager to restart the OSSEC server on the agent
+* Run ```/var/ossec/bin/ossec-control restart``` on the server 
 ## Add OSSEC Agentless monitoring
+* On log01, enable agentless monitoring
+  - ```/var/ossec/bin/ossec-control enable agentless```
+* The program at ```/var/ossec/agentless/register_host.sh``` is used to register hosts
+* Run the command ```./register_host.sh add (username)@(hostname) (pass1) (enable/sudo password)
+* If you mess up, the passwords are stored in ```/var/ossec/agentless/.passlist```
 * This should be done for your firewalls, fw-edge and fw-mgmt
+## Setting up agentless monitoring for fw-edge and fw-mgmt
+## Setting up monitoring firewall block logs 
+* [read this](https://wiki.vyos.net/wiki/Logging#:~:text=Log%20files%20are%20stored%20in,up%20to%20500kB%20of%20messages.)
