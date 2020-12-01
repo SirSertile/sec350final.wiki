@@ -69,6 +69,12 @@ set nat source rule 30 outbound-interface eth0
 set nat source rule 30 source address 10.0.10.0/24
 set nat source rule 30 translation address masquerade
 ```
+## Set up SSH
+* Enable SSH on the LAN interface 
+```
+set service ssh port 22
+set service ssh listen-address 10.0.0.2
+```
 # fw-mgmt
 * Set the hostname to fw-mgmt
   - ```set system host-name fw-mgmt```
@@ -111,4 +117,10 @@ set nat destination rule 25 destination port 88
 set nat destination rule 25 inbound-interface eth0
 set nat destination rule 25 protocol udp
 set nat destination rule 25 translation address 10.0.10.10
+```
+## Set up SSH
+* Enable SSH on the MGMT interface 
+```
+set service ssh port 22
+set service ssh listen-address 10.0.0.2
 ```
