@@ -74,5 +74,34 @@
 * If you mess up, the passwords are stored in ```/var/ossec/agentless/.passlist```
 * This should be done for your firewalls, fw-edge and fw-mgmt
 ## Setting up agentless monitoring for fw-edge and fw-mgmt
+* You will need to edit the ossec.conf file 
+* Add a similar section
+```
+<agentless>
+    <type>ssh_integrity_check_linux</type>
+    <frequency>36000</frequency>
+    <host>root@example.net</host>
+</agentless>
+```
+* Frequency is measured in seconds
+* Type can be one of the four below
+  - ```ssh_integrity_check_bsd``` is used to check the integrity of a directory specified in the ```<arguments>``` tags on a bsd system
+  - ```ssh_integrity_check_linux``` is the same  as above, but is used for linux systems
+  - ```ssh_generic_diff``` runs the commands in ```<arguments>``` and alerts if there is a change
+  - ```ssh_pixconfig_diff``` is the same, but runs on PIX/Cisco systems.
+* To monitor our VyOS boxes for changes in the firewall commands, we would create this config
+```
+<agentless>
+    <type>ssh_generic_diff</type>
+    <frequency>36000</frequency>
+    <host>vyos@(vyos hostname)</host>
+    <state>periodic_diff</state>
+    <arguments>show firewall; show services</arguments>
+</agentless>
+```
+* Restart OSSEC 
+  - If there are logs in /var/ossec/logs/ossec.log that reference the Expect command being missing, use yum to install expect.
+  - Install expect if you are getting error code 126 on lines in that reference ossec-agentlessd in /var/ossec/log/ossec.log
+* [For further reference, read the docs](https://www.ossec.net/docs/manual/agent/agentless-monitoring.html)
 ## Setting up monitoring firewall block logs 
 * [read this](https://wiki.vyos.net/wiki/Logging#:~:text=Log%20files%20are%20stored%20in,up%20to%20500kB%20of%20messages.)
