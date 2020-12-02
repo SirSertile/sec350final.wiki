@@ -122,5 +122,5 @@ set nat destination rule 25 translation address 10.0.10.10
 * Enable SSH on the MGMT interface 
 ```
 set service ssh port 22
-set service ssh listen-address 10.0.0.2
+set service ssh listen-address 10.0.5.2
 ```
