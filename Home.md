@@ -13,5 +13,6 @@
 * [[Setting up usr01]]
 ### Setting up OSSEC
 * [[Setting up OSSEC server and agents]]
+* [[Setting up OSSEC to monitor Firewall Blocks]]
 ## Network Diagram
 ![network diagram](https://raw.githubusercontent.com/SirSertile/sec350final/main/diagrams/11-17sec350final.svg)
