@@ -18,6 +18,7 @@
   - Follow the defaults for the rest of the options
 * Open port 1514/udp on the firewall
 ### Installing OSSEC-WUI
+* OSSEC-WUI is a quick-and-dirty solution to check OSSEC functionality. For a more complete log, we will be using graylog. 
 * Install apache, git, and php
   - ```yum -y install git httpd php```
 * Use git to pull down the ossec-wui repository
