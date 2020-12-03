@@ -70,7 +70,8 @@
 * On log01, enable agentless monitoring
   - ```/var/ossec/bin/ossec-control enable agentless```
 * The program at ```/var/ossec/agentless/register_host.sh``` is used to register hosts
-* Run the command ```./register_host.sh add (username)@(hostname) (pass1) (enable/sudo password)
+  - Note: use IPs, not DNS names. 
+* Run the command ```./register_host.sh add (username)@(hostname) NOPASS (enable/sudo password)
 * If you mess up, the passwords are stored in ```/var/ossec/agentless/.passlist```
 * This should be done for your firewalls, fw-edge and fw-mgmt
 ## Setting up agentless monitoring for fw-edge and fw-mgmt
@@ -92,11 +93,11 @@
 * To monitor our VyOS boxes for changes in the firewall commands, we would create this config
 ```
 <agentless>
-    <type>ssh_generic_diff</type>
+    <type>ssh_integrity_check_linux</type>
     <frequency>36000</frequency>
     <host>vyos@(vyos hostname)</host>
-    <state>periodic_diff</state>
-    <arguments>show firewall; show services</arguments>
+    <state>periodic</state>
+    <arguments>/config/</arguments>
 </agentless>
 ```
 * Restart OSSEC 
