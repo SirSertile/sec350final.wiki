@@ -14,6 +14,6 @@
 ### Setting up OSSEC
 * [[Setting up OSSEC server and agents]]
 * [[Setting up OSSEC to monitor Firewall Blocks]]
-* [in case of emergency](https://github.com/ossec/ossec-hids/issues/1376)
+* [in case of emergency needing to add graylog](https://github.com/ossec/ossec-hids/issues/1376)
 ## Network Diagram
 ![network diagram](https://raw.githubusercontent.com/SirSertile/sec350final/main/diagrams/11-17sec350final.svg)
