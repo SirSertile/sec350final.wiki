@@ -104,5 +104,3 @@
   - If there are logs in /var/ossec/logs/ossec.log that reference the Expect command being missing, use yum to install expect.
   - Install expect if you are getting error code 126 on lines in that reference ossec-agentlessd in /var/ossec/log/ossec.log
 * [For further reference, read the docs](https://www.ossec.net/docs/manual/agent/agentless-monitoring.html)
-## Setting up monitoring firewall block logs 
-* [read this](https://wiki.vyos.net/wiki/Logging#:~:text=Log%20files%20are%20stored%20in,up%20to%20500kB%20of%20messages.)
