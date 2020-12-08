@@ -72,7 +72,7 @@
   - ```/var/ossec/bin/ossec-control enable agentless```
 * The program at ```/var/ossec/agentless/register_host.sh``` is used to register hosts
   - Note: use IPs, not DNS names. 
-* Run the command ```./register_host.sh add (username)@(hostname) NOPASS (enable/sudo password)
+* Run the command ```./register_host.sh add (username)@(hostname) NOPASS (enable/sudo password)```
 * If you mess up, the passwords are stored in ```/var/ossec/agentless/.passlist```
 * This should be done for your firewalls, fw-edge and fw-mgmt
 ## Setting up agentless monitoring for fw-edge and fw-mgmt
