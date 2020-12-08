@@ -12,3 +12,8 @@
 sudo rpm -Uvh https://packages.graylog2.org/repo/packages/graylog-4.0-repository_latest.rpm
 sudo yum update && sudo yum install graylog-server
 ```
+* Follow the instructions in /etc/graylog/server/server.conf
+* Use the sha256sum command to generate a password for the password
+* Set http_bind_address to the address of log01
+* Use firewall-cmd to open port 9000
+* Enable and restart the graylog-server service. 
