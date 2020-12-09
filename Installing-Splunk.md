@@ -1,4 +1,5 @@
 # Summary
+Note: if you are having issues with Splunk timing out, add more cores and RAM. 
 ## Installing splunk
 * Use wget to pull down the file from the Splunk site onto log01
 * Use rpm to install the package
