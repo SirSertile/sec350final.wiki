@@ -19,5 +19,6 @@
 [monitor://(Path to file to monitor)]
 disabled = 0
 ```
+  - This allows you to selectively monitor changes to a specific file
 * Set a rule on fw-edge to allow packets DMZ-to-LAN to 10.0.5.10:9997/tcp
 * Set a rule on fw-edge to allow packets LAN-to-MGMT to 10.0.5.10:9997/tcp
