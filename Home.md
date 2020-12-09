@@ -16,6 +16,6 @@
 * [[Setting up OSSEC to monitor Firewall Blocks]]
 ### Setting up Splunk
 * [[Installing Splunk]]
-* [[Installing Splunk UF]]
+* [[Monitoring usr01]]
 ## Network Diagram
 ![network diagram](https://raw.githubusercontent.com/SirSertile/sec350final/main/diagrams/11-17sec350final.svg)
