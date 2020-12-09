@@ -13,5 +13,11 @@
 * Select Local Account
 * Select all the check boxes for Windows Event Logs, Windows Performance, and Active Directory
 * Set it to monitor the downloads folder
+* Edit the file at C:\Program Files\SplunkUniversalForwarder\etc\system\local\inputs.conf
+* Add these lines
+```
+[monitor://(Path to file to monitor)]
+disabled = 0
+```
 * Set a rule on fw-edge to allow packets DMZ-to-LAN to 10.0.5.10:9997/tcp
 * Set a rule on fw-edge to allow packets LAN-to-MGMT to 10.0.5.10:9997/tcp
