@@ -1,0 +1,17 @@
+# Summary
+## Install Sysmon
+* Download Sysmon from the Sysinternals site
+* Download the [SwiftOnSecurity sysmonconfig](https://github.com/SwiftOnSecurity/sysmon-config)
+* Unzip the Sysmon file and run this command.
+  - ```Sysmon.exe -i (config file.xml) -accepteula```
+## Install Splunk Universal Forwarder
+* Download the universal Forwarder 
+* Run the installer
+* Set the deployer and the receiving indexer to 10.0.5.10
+  - Use the default ports
+* Select the custom options
+* Select Local Account
+* Select all the check boxes for Windows Event Logs, Windows Performance, and Active Directory
+* Set it to monitor the downloads folder
+* Set a rule on fw-edge to allow packets DMZ-to-LAN to 10.0.5.10:9997/tcp
+* Set a rule on fw-edge to allow packets LAN-to-MGMT to 10.0.5.10:9997/tcp
