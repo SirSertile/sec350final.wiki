@@ -32,3 +32,12 @@ input = web_logs
   - ```augenrules --load```
 ## Organizing logs on the Splunk server
 * Create an index called web_logs to receive the logs from web01
+* Create an event by changing or adding a file to /var/www/html
+* Find this log and extract the type field. 
+* This is an important event, so make an alert for this 
+  - Select Settings > Searches, Reports, and Alerts
+  - Select New
+  - Set the name to "Change to web01 /var/www/html"
+  - Change the search to ```index="web_logs" type="PATH"```
+  - Set the Alert Type to Real-time
+  - Set the Trigger alert when field to Per-Result
