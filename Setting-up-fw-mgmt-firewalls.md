@@ -25,17 +25,6 @@ set firewall name MGMT-to-LAN rule 1 action accept
 set firewall name LAN-to-MGMT rule 1 action accept
 set firewall name LAN-to-MGMT rule 1 state established enable
 ```
-* Rule 10
-  - Allow packets to reach OSSEC server
-  - Allow packets going to 10.0.5.10
-  - Allow packets that are going to port 1514/udp
-```
-set firewall name LAN-to-MGMT rule 10 action accept
-set firewall name LAN-to-MGMT rule 10 destination address 10.0.5.10
-set firewall name LAN-to-MGMT rule 10 destination port 1514
-set firewall name LAN-to-MGMT rule 10 protocol udp
-set firewall name LAN-to-MGMT rule 10 description "Allows secure transmissions of logs to the OSSEC server
-```
 ### Opening ports in LAN-to-MGMT for a DC
 * Open the following ports/protocols with the destination IP of 10.0.5.20
   - TCP/UDP port 88 for Kerberos
