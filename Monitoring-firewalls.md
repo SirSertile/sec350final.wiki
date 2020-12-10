@@ -19,6 +19,11 @@
 ## Creating Dashboards
 * Extract the firewall name (LAN-to-MGMT, etc) 
 ### Create firewall blocks dashboard
-* Search for index="firewall-drops" 
+* Search for ```index="firewall-drops"```
 * Create a pivot table including the firewall_name, DST, and SRC fields. 
 * Add it to an Overview dashboard
+### Create Commit tracker
+* Search for ```source="/config/archive/commits"```
+* Create a pivot table
+* Create a line visualization with multiple lines based on the host field
+* Add it to the Overview dashboard
