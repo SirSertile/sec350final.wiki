@@ -11,9 +11,6 @@
 * [[Setting up log01]]
 * [[Setting up mgmt01]]
 * [[Setting up usr01]]
-### Setting up OSSEC
-* [[Setting up OSSEC server and agents]]
-* [[Setting up OSSEC to monitor Firewall Blocks]]
 ### Setting up Splunk
 * [[Installing Splunk]]
 * [[Monitoring usr01]]
