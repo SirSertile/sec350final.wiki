@@ -16,3 +16,9 @@
     * ```./splunk add monitor /config```
   - Monitor /etc/passwd
     * ```./splunk add monitor /etc/passwd```
+## Creating Dashboards
+* Extract the firewall name (LAN-to-MGMT, etc) 
+### Create firewall blocks dashboard
+* Search for index="firewall-drops" 
+* Create a pivot table including the firewall_name, DST, and SRC fields. 
+* Add it to an Overview dashboard
