@@ -3,11 +3,20 @@
 * wget the Splunk Universal Forwarder for Linux .rpm file
   - This did not work during testing, but you can download it to your mgmt01 box and scp it to the hosts
 * Use rpm to install splunkforwarder
+* Start Splunk
+  - ```/opt/splunkforwarder/bin/splunk start --accept-license```
 ## Configuring Splunk Universal Forwarder
-* Monitor the audit.log file
-  - ```/opt/splunkforwarder/bin/splunk add forward-server 10.0.5.10:9997 -sourcetype linux:audit -index auditlogs```
+* Add the forward server
+  - ```/opt/splunkforwarder/bin/splunk add forward-server 10.0.5.10:9997```
+* Open the /opt/splunkforwarder/system/local/inputs.conf file and enter these lines
+```
+[monitor:///var/log/audit/audit.log]
+source = auditd
+input = web_logs
+```
+   - This monitors the audit.log file with a custom source 
 ## Creating a custom auditd.rules 
-* Go to /etc/audit/audit.d/audit.rules
+* Go to /etc/audit/rules.d/audit.rules
 * Add these lines 
 ```
 # Clears previously loaded rules
@@ -17,9 +26,9 @@
 -b 320
 
 # Monitor writing to the web root
--w /var/www/html/ -p wa -k web_root_altered
+-w /var/www/html/ -p wa -k web_root_changed
 ```
-* Enable and restart auditd
+* Generate the rules from audit.rules
+  - ```augenrules --load```
 ## Organizing logs on the Splunk server
-https://community.splunk.com/t5/Getting-Data-In/How-to-use-custom-index-for-Universal-Forwarder/m-p/65512
-* Custom indices for the web server
+* Create an index called web_logs to receive the logs from web01
