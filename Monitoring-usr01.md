@@ -18,7 +18,12 @@
 ```
 [monitor://(Path to file to monitor)]
 disabled = 0
+[WinEventLog://Microsoft-Windows-Sysmon/Operational]
+disabled = false
+renderXml = true
+source = XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
 ```
   - This allows you to selectively monitor changes to a specific file
+* Restart splunk
 * Set a rule on fw-edge to allow packets DMZ-to-LAN to 10.0.5.10:9997/tcp
 * Set a rule on fw-edge to allow packets LAN-to-MGMT to 10.0.5.10:9997/tcp
