@@ -13,6 +13,7 @@
 * [[Setting up usr01]]
 ### Setting up Splunk
 * [[Installing Splunk]]
+* [[Setting up rsyslog to monitor firewall blocks]]
 * [[Monitoring usr01]]
 * [[Monitoring firewalls]]
 * [[Monitoring web01]]
