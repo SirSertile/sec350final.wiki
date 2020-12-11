@@ -28,13 +28,13 @@
 * Set the type to linux_audit
 
 ## Organizing logs on the Splunk server
-* Create an index called web_logs to receive the logs from web01
-* Create an event by changing or adding a file to /var/www/html
-* Find this log and extract the type field. 
+* Create an event by changing or adding a file to /etc/sudoers.d, running visudo and adding a comment, and creating a file in /etc/ssh
+* Find the log for editing /etc/sudoers.d and extract the type field. 
 * This is an important event, so make an alert for this 
   - Select Settings > Searches, Reports, and Alerts
   - Select New
-  - Set the name to "Change to web01 /var/www/html"
-  - Change the search to ```index="web_logs" type="PATH"```
+  - Set the name to "sudoers file modified"
+  - Change the search to ```host="log01" type="PATH" name="/etc/sudoers.d"```
   - Set the Alert Type to Real-time
   - Set the Trigger alert when field to Per-Result
+* To repeat the process for the other events, change the name to match.
