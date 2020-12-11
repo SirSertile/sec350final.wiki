@@ -19,6 +19,7 @@
 * [[Monitoring web01]]
 * [[Monitoring log01]]
 * [[Monitoring mgmt01]]
+* [[Splunk Dashboards]]
 ## Network Diagram
 ![network diagram](https://raw.githubusercontent.com/SirSertile/sec350final/main/diagrams/11-17sec350final.svg)
 * [[Firewall Rule List]]
