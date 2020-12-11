@@ -38,6 +38,6 @@ input = web_logs
   - Select Settings > Searches, Reports, and Alerts
   - Select New
   - Set the name to "Change to web01 /var/www/html"
-  - Change the search to ```index="web_logs" type="PATH"```
+  - Change the search to ```index="web_logs" type="PATH" name="/var/www/html*"```
   - Set the Alert Type to Real-time
   - Set the Trigger alert when field to Per-Result
