@@ -17,7 +17,8 @@
 * Add these lines
 ```
 [monitor://(Path to file to monitor)]
-disabled = 0
+disabled = false
+source = ImportantFilesVandalism
 [WinEventLog://Microsoft-Windows-Sysmon/Operational]
 disabled = false
 renderXml = true
@@ -32,3 +33,6 @@ source = XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
 * Set a rule on fw-edge to allow packets LAN-to-MGMT to 10.0.5.10:8089/tcp
 ## Installing Splunk plugin
 * Install the Splunk add on for [Microsoft Sysmon](https://splunkbase.splunk.com/app/1914/)
+## Creating an Alert
+* Search for ```Host=USR01 source=ImportantFilesVandalism```
+* Select Save as > Alert
