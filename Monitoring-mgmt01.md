@@ -21,5 +21,4 @@ disabled = false
 renderXml = true
 source = XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
 ```
-  - This allows you to selectively monitor changes to a specific file
 * Restart splunk
