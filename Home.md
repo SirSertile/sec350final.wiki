@@ -17,6 +17,8 @@
 * [[Monitoring usr01]]
 * [[Monitoring firewalls]]
 * [[Monitoring web01]]
+* [[Monitoring log01]]
+* [[Monitoring mgmt01]]
 ## Network Diagram
 ![network diagram](https://raw.githubusercontent.com/SirSertile/sec350final/main/diagrams/11-17sec350final.svg)
 * [[Firewall Rule List]]
