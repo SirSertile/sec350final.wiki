@@ -25,5 +25,10 @@ source = XmlWinEventLog:Microsoft-Windows-Sysmon/Operational
 ```
   - This allows you to selectively monitor changes to a specific file
 * Restart splunk
+## Firewall Changes
 * Set a rule on fw-edge to allow packets DMZ-to-LAN to 10.0.5.10:9997/tcp
+* Set a rule on fw-edge to allow packets DMZ-to-LAN to 10.0.5.10:8089/tcp
 * Set a rule on fw-edge to allow packets LAN-to-MGMT to 10.0.5.10:9997/tcp
+* Set a rule on fw-edge to allow packets LAN-to-MGMT to 10.0.5.10:8089/tcp
+## Installing Splunk plugin
+* Install the Splunk add on for [Microsoft Sysmon](https://splunkbase.splunk.com/app/1914/)
