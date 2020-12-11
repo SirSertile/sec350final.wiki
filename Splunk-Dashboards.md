@@ -5,3 +5,4 @@
 * Create a pivot table 
 * Select the Pie chart
   - Set the Color field to be dependent upon the EventCode
+* Add this to the Overview dashboards created in previous tutorials
