@@ -7,4 +7,9 @@
 * Select the Bar chart
   - Set the Color field to be dependent upon the EventCode
   - Set the Y axis to be dependent upon the count of events
-* Add this to the Overview dashboards created in previous tutorials
+* Add this to the Overview dashboards created in previous tutorials'
+* For increased precision, add another pivot table with the same data, but insert it as atable
+# Adding Alert Reports to the dashboard
+* Add the alert reports for the following alerts to your dashboard
+  - /etc/ssh altered
+  - ImportantFiles.txt on USR01 was altered
