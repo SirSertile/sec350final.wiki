@@ -13,6 +13,13 @@
 * Create a search for ```host="log01" type="PATH" name="/etc/sudoers.d*" OR name="/etc/ssh*" OR name="/etc/sudoers"```
 * Create a pivot table
 * Create a line graph visualization, and set the color to be changed by the name field, allowing you to pinpoint the lifecycle of each file. 
+# Alteration of ImportantFiles.txt chart
+* Do a field extraction on a log with sourcetype="ImportantFilesVandalism"
+  - Extract the whole body of the log, which should just be the text which was added
+* Create a pivot table for the search ```sourcetype="ImportantFilesVandalism"```
+* Create a "Single Value" dashboard, and set the value to NewText
+  - Select the Latest option for the value 
+* Save this to your 
 # Adding Alert Reports to the dashboard
 * Add the alert reports for the following alerts to your dashboard
   - /etc/ssh altered
