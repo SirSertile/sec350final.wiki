@@ -16,9 +16,6 @@
     * ```./splunk add monitor /config```
   - Monitor /etc/passwd
     * ```./splunk add monitor /etc/passwd```
-## Creating Alerts
-* Search for ```sourcetype="commits-too_small" host="(fw-edge or fw-mgmt)"``` 
-* Create an alert for both which alerts in real-time and sends an alert to triggered alerts. 
 ## Creating Dashboards
 * Extract the firewall name (LAN-to-MGMT, etc) 
 ### Create firewall blocks dashboard
